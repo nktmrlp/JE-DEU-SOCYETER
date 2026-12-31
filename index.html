@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090914">
+  <meta name="description" content="BOARDLY : découvre des dizaines de jeux de société, leurs règles et leurs caractéristiques.">
+  <title>BOARDLY — Le monde des jeux</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="header">
+  <a href="#" class="logo">BOARD<span>LY.</span></a>
+
+  <nav>
+    <a href="#catalogue">Catalogue</a>
+    <a href="#categories">Catégories</a>
+    <a href="#favoris">Favoris</a>
+  </nav>
+
+  <button id="themeBtn" class="theme-btn" aria-label="Changer le thème">☀️</button>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-badge">🎲 TON UNIVERS LUDIQUE</div>
+    <h1>Le jeu commence <span>ici.</span></h1>
+    <p>Découvre, compare et trouve ton prochain jeu de société préféré.</p>
+
+    <div class="hero-search">
+      <span>⌕</span>
+      <input id="searchInput" type="search" placeholder="Rechercher un jeu, une catégorie...">
+      <kbd>⌘ K</kbd>
+    </div>
+
+    <div class="hero-stats">
+      <div><strong id="totalGames">50</strong><span>Jeux</span></div>
+      <div><strong>7</strong><span>Catégories</span></div>
+      <div><strong>∞</strong><span>Possibilités</span></div>
+    </div>
+  </section>
+
+  <section class="categories-section" id="categories">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">EXPLORATION</span>
+        <h2>Choisis ton univers</h2>
+      </div>
+    </div>
+    <div class="category-list" id="categoryList"></div>
+  </section>
+
+  <section class="catalogue" id="catalogue">
+    <div class="catalogue-heading">
+      <div>
+        <span class="eyebrow">LA COLLECTION</span>
+        <h2>Découvre les jeux</h2>
+        <p id="resultCount">50 jeux disponibles</p>
+      </div>
+
+      <select id="sortSelect" aria-label="Trier les jeux">
+        <option value="default">Ordre par défaut</option>
+        <option value="name">Nom A → Z</option>
+        <option value="duration">Durée croissante</option>
+        <option value="players">Nombre de joueurs</option>
+      </select>
+    </div>
+
+    <div class="filter-row">
+      <button class="filter active" data-filter="Tous">Tous</button>
+      <button class="filter" data-filter="Stratégie">Stratégie</button>
+      <button class="filter" data-filter="Ambiance">Ambiance</button>
+      <button class="filter" data-filter="Famille">Famille</button>
+      <button class="filter" data-filter="Cartes">Cartes</button>
+      <button class="filter" data-filter="Coopératif">Coopératif</button>
+      <button class="filter" data-filter="Enquête">Enquête</button>
+    </div>
+
+    <div class="games-grid" id="gamesGrid"></div>
+
+    <div id="emptyState" class="empty-state" hidden>
+      <span>🔎</span>
+      <h3>Aucun jeu trouvé</h3>
+      <p>Essaie une autre recherche.</p>
+      <button id="resetBtn">Réinitialiser</button>
+    </div>
+  </section>
+
+  <section class="favorites-section" id="favoris">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">TA SÉLECTION</span>
+        <h2>Mes favoris ♥</h2>
+      </div>
+    </div>
+    <div id="favoritesGrid" class="games-grid favorites-grid"></div>
+    <p id="noFavorites">Tu n'as pas encore ajouté de jeu à tes favoris.</p>
+  </section>
+
+  <section class="bottom-banner">
+    <span>🎲</span>
+    <h2>À toi de jouer.</h2>
+    <p>Des milliers de parties et de souvenirs à créer.</p>
+    <a href="#catalogue">Explorer le catalogue ↗</a>
+  </section>
+</main>
+
+<div class="modal" id="gameModal" aria-hidden="true">
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <article class="modal-content">
+    <button class="close-modal" id="closeModal" aria-label="Fermer">✕</button>
+    <div id="modalContent"></div>
+  </article>
+</div>
+
+<footer>
+  <a href="#" class="logo">BOARD<span>LY.</span></a>
+  <p>Un univers de jeux, une infinité de possibilités.</p>
+  <span>© 2026 BOARDLY</span>
+</footer>
+
+</body>
+</html>
